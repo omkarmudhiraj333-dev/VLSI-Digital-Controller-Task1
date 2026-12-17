@@ -1,0 +1,5 @@
+test_id,test_case,input_values,expected,observed,pass_fail,evidence
+V01,Normal input (supplied T08),"reset=0, enable=1, input_a=1, input_b=1",output=1,output=1 (Boolean-rule evaluation),PASS,T08 in practice_data_checked.csv; supplied expected_output=1 and derived output=1
+V02,Missing input (synthetic),"reset=0, enable=1, input_a=1, input_b=missing",Reject as invalid; do not silently substitute a value,Rejected by input-validation rule; no output calculated,PASS,Synthetic missing-input case; documented policy in README
+V03,Constraint violation (synthetic),"reset=0, enable=2, input_a=1, input_b=1",Reject as invalid because inputs must be binary 0 or 1,Rejected by input-validation rule; no output calculated,PASS,Synthetic out-of-range enable case; documented policy in README
+V04,Reset priority (supplied T16),"reset=1, enable=1, input_a=1, input_b=1",output=0,output=0 (Boolean-rule evaluation),PASS,T16 in practice_data_checked.csv; reset forces output low
